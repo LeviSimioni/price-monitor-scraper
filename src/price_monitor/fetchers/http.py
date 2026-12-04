@@ -14,7 +14,12 @@ from tenacity import (
     wait_exponential_jitter,
 )
 
-from price_monitor.fetchers.base import AsyncFetcher, AsyncRateLimiter, FetchResult, RetryableFetchError
+from price_monitor.fetchers.base import (
+    AsyncFetcher,
+    AsyncRateLimiter,
+    FetchResult,
+    RetryableFetchError,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -75,9 +80,7 @@ class HttpxFetcher(AsyncFetcher):
                     response = await self._client.get(url)
 
                     if response.status_code in _RETRYABLE_STATUS_CODES:
-                        raise RetryableFetchError(
-                            f"HTTP {response.status_code} received for {url}"
-                        )
+                        raise RetryableFetchError(f"HTTP {response.status_code} received for {url}")
 
                     response.raise_for_status()
                     # Decode as UTF-8 explicitly to prevent mojibake when servers omit charset.

@@ -14,7 +14,12 @@ from tenacity import (
     wait_exponential_jitter,
 )
 
-from price_monitor.fetchers.base import AsyncFetcher, AsyncRateLimiter, FetchResult, RetryableFetchError
+from price_monitor.fetchers.base import (
+    AsyncFetcher,
+    AsyncRateLimiter,
+    FetchResult,
+    RetryableFetchError,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -100,7 +105,9 @@ class PlaywrightFetcher(AsyncFetcher):
                     except RetryableFetchError:
                         raise
                     except Exception as exc:
-                        raise RetryableFetchError(f"Playwright error fetching {url}: {exc}") from exc
+                        raise RetryableFetchError(
+                            f"Playwright error fetching {url}: {exc}"
+                        ) from exc
                     finally:
                         await page.close()
 

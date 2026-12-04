@@ -40,7 +40,9 @@ def test_repository_detects_price_drops_hikes_and_stock_changes(tmp_path: Path) 
     run1_records = [
         _make_record(sku="sku-001", title="Book One", price="50.00", in_stock=True, stock_count=10),
         _make_record(sku="sku-002", title="Book Two", price="20.00", in_stock=True, stock_count=5),
-        _make_record(sku="sku-003", title="Book Three", price="30.00", in_stock=True, stock_count=3),
+        _make_record(
+            sku="sku-003", title="Book Three", price="30.00", in_stock=True, stock_count=3
+        ),
     ]
     diff1 = repo.compute_diff("books_toscrape", run1_records)
     assert diff1.new_products == 3
@@ -66,7 +68,9 @@ def test_repository_detects_price_drops_hikes_and_stock_changes(tmp_path: Path) 
         # Price increase (+25%)
         _make_record(sku="sku-002", title="Book Two", price="25.00", in_stock=True, stock_count=5),
         # Stockout transition
-        _make_record(sku="sku-003", title="Book Three", price="30.00", in_stock=False, stock_count=0),
+        _make_record(
+            sku="sku-003", title="Book Three", price="30.00", in_stock=False, stock_count=0
+        ),
         # Brand new product
         _make_record(sku="sku-004", title="Book Four", price="15.00", in_stock=True, stock_count=8),
     ]

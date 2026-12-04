@@ -55,7 +55,9 @@ def build_alert_payload(
             f"({event.previous_stock_count} -> {event.current_stock_count})"
         )
 
-    details_text = "\n".join(change_lines) if change_lines else "No price or stock changes detected."
+    details_text = (
+        "\n".join(change_lines) if change_lines else "No price or stock changes detected."
+    )
 
     if webhook_format == "discord":
         return {

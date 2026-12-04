@@ -58,3 +58,4 @@ class AsyncFetcher(ABC):
 
     async def close(self) -> None:
         """Release underlying network or browser resources."""
+        return None
