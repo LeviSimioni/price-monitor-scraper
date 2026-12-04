@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Testing & linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Runtime data & local artifacts
+data/
+output/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+.env
+.env.local
+
+# Playwright
+playwright-report/
+test-results/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
