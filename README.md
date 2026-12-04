@@ -228,6 +228,7 @@ To monitor any custom storefront, implement `BaseSiteAdapter` and register it in
 ```python
 from price_monitor.adapters.base import BaseSiteAdapter, ListingItem, PageParseResult
 
+
 class AcmeStoreAdapter(BaseSiteAdapter):
     source_name = "acme_store"
     base_url = "https://store.example.com"
@@ -235,11 +236,9 @@ class AcmeStoreAdapter(BaseSiteAdapter):
     def start_url(self, category: str | None = None) -> str:
         return f"{self.base_url}/catalog"
 
-    def parse_listing_page(self, html: str, page_url: str) -> PageParseResult:
-        ...
+    def parse_listing_page(self, html: str, page_url: str) -> PageParseResult: ...
 
-    def parse_detail_page(self, html: str, item: ListingItem) -> ListingItem:
-        ...
+    def parse_detail_page(self, html: str, item: ListingItem) -> ListingItem: ...
 ```
 
 All retries, rate limiting, Pydantic validation, SKU deduplication, SQLite price/stock diffing, Polars exports, and webhook alerts work automatically with zero changes.
