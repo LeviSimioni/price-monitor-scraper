@@ -1,0 +1,19 @@
+services:
+  price-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: price-monitor-scraper:latest
+    container_name: price-monitor-scraper
+    environment:
+      PRICE_MONITOR_DB_PATH: /app/data/price_monitor.db
+      PRICE_MONITOR_OUTPUT_DIR: /app/output
+      PRICE_MONITOR_CONCURRENCY: "5"
+      PRICE_MONITOR_REQUESTS_PER_SECOND: "5.0"
+      PRICE_MONITOR_LOG_LEVEL: INFO
+      PRICE_MONITOR_WEBHOOK_URL: ${PRICE_MONITOR_WEBHOOK_URL:-}
+      PRICE_MONITOR_WEBHOOK_FORMAT: ${PRICE_MONITOR_WEBHOOK_FORMAT:-slack}
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    command: ["run", "--pages", "3", "--export", "all"]
